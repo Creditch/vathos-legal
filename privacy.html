@@ -16,12 +16,12 @@ footer { margin-top: 3rem; font-size: 0.9rem; opacity: 0.7; }
 </style>
 <nav><a href="index.html">Vathos Bible</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
 <h1>Privacy Policy — Vathos Bible</h1>
-<p><strong>Last updated:</strong> 19 October 2026</p>
+<p><strong>Last updated:</strong> 8 December 2026</p>
 <p><strong>Operator:</strong> Ace Pecyna (Creditch)</p>
 <p><strong>App:</strong> Vathos Bible for iPhone and iPad (<code>com.creditch.verbum.ios</code>)</p>
 <p>This policy describes what Vathos Bible actually does. It is not a generic template.</p>
 <h2>Short version</h2>
-<p>Vathos Bible is free. There is no purchase, no in-app purchase, no trial, no ads, no donation or tip prompt, no account to create, and no analytics SDK. (StoreKit code from an earlier paid design remains in the source but is compiled out of the app.)</p>
+<p>Vathos Bible is free. There is no purchase, no in-app purchase, no trial, no ads, no donation or tip prompt, no account to create, and no analytics SDK.</p>
 <p>Your Bible text lives on the device (bundled public-domain translations, plus optional translations, study corpus, Learn courses, and map packs you download). Four licensed translations (ESV, NIV, NLT, NKJV) are read online from their publishers&#x27; own services; those requests carry the passage or search words, never your personal study data. Notes, highlights, bookmarks, journal entries, reading progress, and settings live on the device. If you are signed into iCloud, that personal study data syncs through <strong>your</strong> iCloud private database (<code>iCloud.com.creditch.verbum</code>). Creditch does not run a server, does not operate an account system, and does not sell data.</p>
 <h2>What we do not do</h2>
 <ul>
@@ -58,7 +58,7 @@ footer { margin-top: 3rem; font-size: 0.9rem; opacity: 0.7; }
 <li><strong>Send Feedback</strong> (You → Send Feedback) is anonymous. When you tap Send, the app sends your message, whether it is a bug report or a feature request, the app version, and the iOS version, and nothing else: no name, email address, reply address, device model, identifier, or account. It goes through FormSubmit (formsubmit.co), a mail relay, to the Vathos support inbox (VathosBible@icloud.com). FormSubmit, like any web service, sees the network address the request comes from; Vathos does not add it to the message. Nothing is sent unless you tap Send.</li>
 </ul>
 <h2>Networking</h2>
-<p>v1 is designed to read scripture offline. Bundled public-domain translations (BSB, KJV, WEB) are local SQLite, and downloaded packs stay on the device. The licensed translations below, the optional satellite map, and feedback are the only features that need a connection each time you use them.</p>
+<p>v1 is designed to read scripture offline. Bundled public-domain translations (BSB, KJV, WEB) are local SQLite, and downloaded packs stay on the device. The licensed translations below, chapter audio you stream, the optional satellite map, and feedback are the only features that need a connection each time you use them.</p>
 <p>Network use in a store build:</p>
 <ul>
 <li><strong>Apple CloudKit</strong> — only when you are signed into iCloud. Syncs personal study data through your private database. There is no Vathos server.</li>
@@ -71,6 +71,7 @@ footer { margin-top: 3rem; font-size: 0.9rem; opacity: 0.7; }
 <li><strong>NKJV</strong> — API.Bible from the American Bible Society (<code>api.scripture.api.bible</code>), for reading and search. When an NKJV passage is shown (or NIV, where this build reads it through API.Bible), the app also tells API.Bible&#x27;s usage service (<code>fums.api.bible</code>) that it was shown, as API.Bible&#x27;s terms require, so the publisher&#x27;s readership can be counted. That report carries the token API.Bible sent with the passage and two random identifiers made fresh each time the app launches; nothing about you, and no identifier that lasts beyond that launch.</li>
 </ul>
 Each HTTPS request sends the passage reference (book and chapter) or, for search, the words you typed, plus Vathos&#x27;s API key for that service. It does not include your notes, highlights, bookmarks, journal, reading progress, or any account or device identifier; there is no account to send. The text is shown for reading, Compare, and search, and is not written to disk (see &quot;On this device&quot;). Word-level study tools (interlinear, word taps, concordance) use the bundled BSB and KJV, not these editions.</li>
+<li><strong>Audio Bible (only when you choose Listen to Chapter)</strong> — public-domain readings of the BSB by Bob Souer, Barry Hays, or Jordan Gilbert (your choice) stream from <code>openbible.com</code>, one MP3 per chapter (HTTPS GET of that chapter&#x27;s file). The request carries ordinary HTTPS metadata (IP address, user-agent) and nothing else: no notes, reading progress, or identifier. Streamed audio is not saved to disk. If you choose to download a book for offline listening, its chapter files are fetched the same way and kept on this device, excluded from iCloud backup and never synced; removing the download deletes them.</li>
 <li><strong>Atlas satellite map (optional)</strong> — Atlas terrain is drawn on the device from bundled or downloaded map tiles. If you switch the basemap to Satellite, Apple MapKit fetches that imagery from Apple.</li>
 <li><strong>Feedback (only when you send it)</strong> — an HTTPS POST of your anonymous message to FormSubmit&#x27;s relay (<code>formsubmit.co</code>), which emails it to the Vathos support inbox. See &quot;You choose to move data off the device&quot;.</li>
 </ul>
@@ -90,6 +91,7 @@ Each HTTPS request sends the passage reference (book and chapter) or, for search
 <li><strong>Apple.</strong> iCloud/CloudKit, Spotlight, WidgetKit, User Notifications, MapKit satellite imagery (if you choose it in Atlas), and (if you use it) Apple Intelligence are Apple services. Their handling of that data is governed by Apple&#x27;s privacy policy and your Apple ID / iCloud settings.</li>
 <li><strong>GitHub.</strong> Public content-pack files and the content manifest are hosted on GitHub Releases (<code>Creditch/verbum-content</code>). A download request includes ordinary HTTPS metadata (IP address, user-agent). Creditch does not receive that traffic. GitHub&#x27;s handling of it is governed by GitHub&#x27;s terms. No personal study data is sent.</li>
 <li><strong>Bible publishers.</strong> When you open a licensed translation, the request goes to that publisher&#x27;s service: Crossway (ESV API), Tyndale House Publishers (NLT API), YouVersion / Life.Church (YouVersion Platform, NIV), and the American Bible Society (API.Bible, NKJV and NIV search, and its usage report at <code>fums.api.bible</code>). Like any web request, it includes ordinary HTTPS metadata (IP address, user-agent). Each provider&#x27;s own terms and privacy policy govern what it does with those requests. Creditch does not receive that traffic.</li>
+<li><strong>openbible.com.</strong> Chapter audio you choose to play or download comes from openbible.com, the Berean Bible&#x27;s own host for its public-domain recordings; it sees ordinary HTTPS metadata for those requests.</li>
 <li><strong>FormSubmit.</strong> Feedback you choose to send passes through FormSubmit (<code>formsubmit.co</code>) on its way to the support inbox, and FormSubmit&#x27;s terms and privacy policy apply to it.</li>
 <li><strong>No other third-party SDKs</strong> ship in this build for analytics, ads, or crash reporting.</li>
 </ul>
